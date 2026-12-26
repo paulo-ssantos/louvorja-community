@@ -1,0 +1,36 @@
+schema: spec-driven
+
+# Added to every OpenSpec artifact. Keep it short: facts live in docs/, and this only points to them.
+context: |
+  Louvor JA Community is a website and public API where Adventist church media teams share
+  custom song collections, and where Louvor JA apps ("distros") read them.
+
+  Read before planning:
+  - docs/first-release.md for scope
+  - docs/adr/README.md for accepted, proposed and open decisions
+  - docs/agents/README.md for the engineering document each task needs
+
+  Constraints:
+  - Never settle an open decision or invent a limit, threshold or policy. List it as a question.
+  - Installed distros update slowly, so a published API version must not break.
+  - Songs already imported by a distro must keep working when Community is offline.
+  - Write every artifact in English. Interface text is translated into pt-BR and es.
+
+rules:
+  proposal:
+    - State what is out of scope, with the reason.
+    - Name the affected apps and packages, and say whether the public API or the database changes.
+  specs:
+    - Describe behavior someone can observe, not how it is built.
+    - Cover visitors without an account, people without permission, and hidden content when they apply.
+  design:
+    - Number the decisions, and list the alternatives that were rejected.
+    - If a decision affects more than this change, write a record in docs/adr/ and link it.
+  tasks:
+    - Every task says how to check it. Record the real result when it is done.
+    - Put tests in the same task group as the behavior they prove.
+
+operations:
+  archive:
+    guidance:
+      - Update the document or decision that owns each changed fact before archiving.

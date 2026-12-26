@@ -22,8 +22,13 @@ coverage/
 # Logs
 *.log
 
-# Local tool settings
-.claude/settings.local.json
+# Each person's own agent setup. Shared skills live in .agents/ (see docs/agents/tooling.md).
+/.claude/
+/.hermes/
+CLAUDE.local.md
+
+# Release drafts written by the promote skill
+/.promote/
 
 # Editor and OS files
 .DS_Store

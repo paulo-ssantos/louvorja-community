@@ -1,4 +1,5 @@
-schema: spec-driven
+# Our own workflow, in openspec/schemas/community. Rules for each artifact live there, not here.
+schema: community
 
 # Added to every OpenSpec artifact. Keep it short: facts live in docs/, and this only points to them.
 context: |
@@ -15,20 +16,6 @@ context: |
   - Installed distros update slowly, so a published API version must not break.
   - Songs already imported by a distro must keep working when Community is offline.
   - Write every artifact in English. Interface text is translated into pt-BR and es.
-
-rules:
-  proposal:
-    - State what is out of scope, with the reason.
-    - Name the affected apps and packages, and say whether the public API or the database changes.
-  specs:
-    - Describe behavior someone can observe, not how it is built.
-    - Cover visitors without an account, people without permission, and hidden content when they apply.
-  design:
-    - Number the decisions, and list the alternatives that were rejected.
-    - If a decision affects more than this change, write a record in docs/adr/ and link it.
-  tasks:
-    - Every task says how to check it. Record the real result when it is done.
-    - Put tests in the same task group as the behavior they prove.
 
 operations:
   archive:

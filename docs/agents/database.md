@@ -1,6 +1,6 @@
 # Database guide
 
-How to change and query the database. [Sqitch for changes](../adr/0010-manage-the-database-with-sqitch.md) and [Kysely for queries](../adr/0011-query-the-database-with-kysely.md) are accepted. The rules on this page are proposed. `db/` does not exist yet.
+How to change and query the database. [Sqitch for changes](../adr/0010-manage-the-database-with-sqitch.md) and [Kysely for queries](../adr/0011-query-the-database-with-kysely.md) are accepted, and so is [testing](#testing) against a real database. The other rules on this page are proposed. `db/` does not exist yet.
 
 ## Layout
 

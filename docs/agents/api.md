@@ -55,6 +55,8 @@ Illustrative, until OpenAPI replaces this table.
 
 ## Templates
 
+The validation examples still show class-validator. [Zod replaces it](../adr/0014-validate-with-zod.md), and the change that creates `apps/api` updates them.
+
 Starting points, not finished code. Copy one, then remove what the feature does not need.
 
 ### Feature

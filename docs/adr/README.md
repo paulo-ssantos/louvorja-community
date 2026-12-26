@@ -18,6 +18,12 @@ Choices that affect the whole project or are hard to reverse. Each has a short r
 | [0010: Manage the database with Sqitch](0010-manage-the-database-with-sqitch.md) | Accepted |
 | [0011: Query the database with Kysely](0011-query-the-database-with-kysely.md) | Accepted |
 | [0012: Use pnpm](0012-use-pnpm.md) | Accepted |
+| [0013: Run NestJS on Fastify](0013-run-nestjs-on-fastify.md) | Accepted |
+| [0014: Validate data with Zod](0014-validate-with-zod.md) | Accepted |
+| [0015: Build the interface with shadcn-vue](0015-use-shadcn-vue.md) | Accepted |
+| [0016: Run repository tasks with Turborepo](0016-run-tasks-with-turborepo.md) | Proposed |
+| [0017: The address decides the page language](0017-the-address-decides-the-language.md) | Proposed |
+| [0018: Launch without a page cache](0018-launch-without-a-page-cache.md) | Proposed |
 
 ## Open decisions
 
@@ -27,17 +33,25 @@ This is the only list of open decisions. Records marked *Proposed* above also ne
 
 | Question | Why it matters |
 | --- | --- |
-| Must a download be the author's exact file, or one with identical contents? | How much storage can be shared |
-| Are covers kept only as `.bmp`, or also in a smaller format for the website? | `.bmp` files are large, and pages show many covers |
-| Which HTTP server does NestJS use, Express or Fastify? | Affects file uploads and downloads |
-| Is the [proposed test database](../agents/database.md#testing) approach accepted? | Publishing rules cannot be proven without a real database |
+| When an author updates a song, do collections that use it show the update? | Decides whether a collection points to a song or to one revision of it. *Recommendation:* yes |
+| What happens to published songs when their author deletes the account? | Collections depend on them, and privacy law applies. *Recommendation:* keep them with an anonymous credit, and include this in the legal review |
+
+### Needed before the first deployment
+
+| Question | Why it matters |
+| --- | --- |
+| What is the public gateway? | Supabase replaced Kong with Envoy and will remove its Kong setup. The server's Coolify proxy already receives public traffic. *Recommendation, not tested yet:* let that proxy forward only the allowed addresses, after proving it blocks everything else |
+| Does the website run on Vercel? | Its free plan is for non-commercial use, and going over its limits can pause the site. *Recommendation:* yes. Ask Vercel first if the project will take donations, and keep the website able to run on our server |
+| Do we run Coolify's Supabase template, or our own smaller setup? | The template also exposes the database API, Storage and Studio, and stores files through a MinIO fork. *Recommendation:* our own, with only the services in [Architecture](../agents/architecture.md#supabase-services) |
+| Where do backups go, how often, and who else can restore them? | Losing the catalog would affect every distro. *Recommendation:* every night to storage outside the server, with a monthly restore test and a second trusted person |
 
 ### Needed before publishing works
 
 | Question | Why it matters |
 | --- | --- |
-| What are the size limits per file, collection and account? | The server's disk and transfer are finite |
-| Do downloads pass through the API or go directly to storage? | Audio could compete with the API for the same server |
+| What are the size limits per file, collection and account? | The server's disk and transfer are finite. *Recommendation:* 30 MB per song file. The largest sample is 17.4 MB |
+| Do downloads pass through the API or go directly to storage? | Audio could compete with the API for the same server. *Recommendation:* through the API, so hiding a song takes effect at once. Measure it on the real server |
+| Which sign-in methods do we offer? | Email needs a sending service. *Recommendation:* Google, and a code sent by email |
 | What limits apply to new accounts, and how is trust earned? | Required guardrail |
 | How many reports hide a collection, and how is abuse of reports prevented? | A few people could hide good content |
 | What counts for ranking: downloads, votes, or something else? | Required for launch, and easy to manipulate |
@@ -58,8 +72,7 @@ This is the only list of open decisions. Records marked *Proposed* above also ne
 | Who reviews reports and handles takedowns? | *Working assumption:* the project owner, until volunteers join |
 | How does someone become a moderator, and lose that role? | Moderators can hide and remove other people's work |
 | What do the terms say, and has someone qualified in Brazilian copyright law reviewed the plan? | See [0003](0003-host-song-files-including-audio.md) |
-| Where do automated checks and deployments run? | Every release and database change depends on them |
-| How often are backups made, and who tests restoring them? | Losing the catalog would affect every distro |
+| How are releases deployed? | Every release and database change depends on it |
 
 ### Can wait
 

@@ -11,7 +11,7 @@ Someone may want to share a single song, and the same song can belong to several
 
 - A **song** can be published by itself, with its own page, details and cover.
 - A **collection** is an ordered list of references to songs, with its own title, description and cover. Its order belongs to the collection, not to the songs.
-- Covers are optional in both. If one is missing, the song and collection can use each other's.
+- Covers are optional in both, and are stored only as `.bmp` for now. If one is missing, the song and collection can use each other's.
 - Anyone can add any published song to their own collection. The song always shows its author's credit.
 - If an author removes a song, collections already using it keep working.
 

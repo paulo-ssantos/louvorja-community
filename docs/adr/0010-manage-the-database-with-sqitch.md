@@ -5,7 +5,7 @@
 
 ## Context
 
-The project uses Postgres features such as constraints, separate database users and Supabase's own schemas. Changes must be reviewable, repeatable and safe while the previous version of the API is still running. The project owner already runs Sqitch in another production monorepo.
+The project uses Postgres features such as constraints, separate database users and Supabase's own schemas. Changes must be reviewable, repeatable and safe while the previous version of the API is still running. The project owner already runs Sqitch in another monorepo.
 
 ## Decision
 

@@ -11,6 +11,8 @@ Popular songs will be uploaded many times, and audio makes them large. The serve
 
 When two uploads are exactly the same, with the same audio, lyrics, version and type, Community stores the content once and refers to it. This is internal. Each person still sees and controls their own song, with their own title, credit and number.
 
+Two files can match inside but differ as ZIP files. A download may then return the first uploader's file.
+
 *Proposed details:*
 
 - Compare what is inside the file: the audio and image bytes, and every slide setting. Two exports of the same song can differ as ZIP files even when their contents match.
@@ -27,4 +29,4 @@ When two uploads are exactly the same, with the same audio, lyrics, version and 
 
 - Less storage, smaller backups and better caching.
 - Search can show the same song more than once, from different people.
-- Two files can match inside but differ as ZIP files. The second author would then get back the first file, not their exact upload. Whether that is acceptable is [open](README.md#open-decisions).
+- An author may download a file that is not byte-for-byte the one they uploaded, although its contents are the same.

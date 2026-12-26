@@ -4,18 +4,21 @@ What we build with and how settled each choice is. Reasons live in the linked de
 
 | Area | Choice | Status |
 | --- | --- | --- |
-| Repository | Turborepo monorepo, TypeScript | Proposed |
+| Repository | Turborepo monorepo, TypeScript | [Proposed](adr/0016-run-tasks-with-turborepo.md) |
 | Web app | Vue 3 and Nuxt | [Accepted](adr/0004-use-nuxt-for-the-web-app.md) |
-| Web hosting | Vercel | Proposed |
-| API | NestJS | [Proposed](adr/0006-nestjs-is-the-only-application-api.md) |
+| Interface components | shadcn-vue and Tailwind CSS | [Accepted](adr/0015-use-shadcn-vue.md) |
+| Web hosting | Vercel | [Proposed](adr/README.md#open-decisions) |
+| API | NestJS, [on Fastify](adr/0013-run-nestjs-on-fastify.md) | [Proposed](adr/0006-nestjs-is-the-only-application-api.md) as the only API |
 | Login, database, file storage | Self-hosted Supabase: Auth, Postgres, Storage | [Proposed](adr/0006-nestjs-is-the-only-application-api.md) |
-| Public gateway | Kong | [Proposed](adr/0006-nestjs-is-the-only-application-api.md) |
-| Server | An existing VPS | Accepted. Its disk and transfer limits are not recorded yet |
+| Validation | Zod | [Accepted](adr/0014-validate-with-zod.md) |
+| Public gateway | Not chosen | [Open](adr/README.md#open-decisions) |
+| Server | An existing VPS managed with Coolify | Accepted |
 | API contract | OpenAPI, generated from the NestJS code | Proposed |
 | Database changes | Sqitch | [Accepted](adr/0010-manage-the-database-with-sqitch.md) |
 | Database queries | Kysely | [Accepted](adr/0011-query-the-database-with-kysely.md) |
 | Package manager | pnpm | [Accepted](adr/0012-use-pnpm.md) |
-| Planning and specifications | [OpenSpec](agents/workflow.md) | Accepted |
+| Planning and specifications | [OpenSpec](agents/workflow.md), with [our own workflow](agents/tooling.md#openspec) | Accepted |
+| Code hosting and automated checks | GitHub, with GitHub Actions | Accepted |
 | Code license | [MIT](../LICENSE) | Accepted |
 
 ## Languages

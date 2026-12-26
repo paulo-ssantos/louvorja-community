@@ -1,27 +1,35 @@
 # Core
 
-Louvor JA Community: planned website and public API where Adventist church media teams share custom song collections, and Louvor JA distros read them.
+Louvor JA Community: website and public API where Adventist church media teams share custom song collections, and Louvor JA apps ("distros") read them.
 
 ## Status
 
-Planning only. No apps or tests exist. Check the file tree before assuming otherwise.
-
-## Where facts live
-
-- Task routing and engineering rules: `docs/agents/README.md`
-- Product, modules, launch scope: `docs/README.md`
-- Accepted, proposed and open decisions: `docs/adr/README.md`
-- `.slja` format and domain terms: `docs/glossary.md`
-
-Read only what the task needs. Do not copy document content into memories.
+Planning. No `apps/` or `db/` until change `set-up-the-monorepo` is applied. Check the file tree before trusting any path below that starts with `apps/` or `db/`.
 
 ## Source map
 
-- `docs/`: the project's own documentation
-- `openspec/`: specifications and planned changes
-- `.agents/`: shared agent skills and their setup script
-- `reference/`: gitignored, local reading only. Old Community version, distro checkouts, sample songs. Excluded from Serena indexing. Never commit it or link to it.
+- `docs/`: product, decisions, engineering guides. Owns every fact. Start at `docs/agents/README.md`, which routes by task.
+- `docs/adr/README.md`: the only list of accepted, proposed and open decisions.
+- `openspec/`: specs, changes, and our own workflow in `openspec/schemas/community`.
+- `.agents/`: shared skills and `setup.mjs`. Edit skills only here.
+- `reference/`: gitignored checkouts and real song files. Local reading only: never commit, link or quote.
 
-## What belongs in memories
+## Invariants
 
-Only pointers, and traps learned the hard way that have no home in the documentation or code.
+- Open decision needed? Ask the project owner. Never invent a limit, threshold or policy.
+- *Proposed* is a default, not an approval. Say so when relying on it.
+- Everything in the repository is in English. Interface text is translated: pt-BR first, then es.
+- Memories hold traps, commands and pointers. If a fact belongs in `docs/`, write it there.
+
+## Other memories
+
+- Choosing or upgrading a tool, or a build that fails after an upgrade: `mem:tech_stack`
+- Commands that exist today: `mem:suggested_commands`
+- Writing code, docs, skills or decisions the way this project expects: `mem:conventions`
+- Before saying a task is done: `mem:task_completion`
+- Reading, checking or generating `.slja` files and covers: `mem:domain/song_files`
+- NestJS, uploads, tokens, OpenAPI: `mem:api/core`
+- Nuxt, components, caching, languages: `mem:web/core`
+- Sqitch, Kysely, database users, database tests: `mem:db/core`
+- Self-hosted Supabase, Coolify, image conversion, backups: `mem:infra/supabase`
+- Adding or changing a memory: `mem:memory_maintenance`

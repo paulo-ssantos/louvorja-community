@@ -25,6 +25,13 @@ coverage/
 # Each person's own agent setup. Shared skills live in .agents/ (see docs/agents/tooling.md).
 /.claude/
 /.hermes/
+/.opencode/
+/.gemini/
+/.agent/
+# Antigravity and others also keep personal settings in .agents/. Only these two are shared.
+/.agents/*
+!/.agents/skills/
+!/.agents/setup.mjs
 CLAUDE.local.md
 
 # Release drafts written by the promote skill

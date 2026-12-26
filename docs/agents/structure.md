@@ -1,6 +1,6 @@
 # Repository structure
 
-Status: proposed. Only `docs/`, `openspec/` and `.agents/` exist today.
+Status: proposed. Only `docs/`, `openspec/`, `.agents/` and `.serena/` exist today.
 
 ## Layout
 
@@ -14,8 +14,9 @@ db/                 Database changes, managed by Sqitch
 docs/
   adr/              Decisions
   agents/           This engineering guide
-openspec/           Specifications and planned changes
+openspec/           Specifications, planned changes and our planning workflow
 .agents/            Skills shared by AI agents
+.serena/            Shared memories for AI agents
 ```
 
 ## Who owns what

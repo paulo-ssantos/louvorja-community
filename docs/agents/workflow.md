@@ -20,7 +20,7 @@ idea ──► OpenSpec change ──► branch ──► development ──► 
 
 1. **Decide if it needs a plan.** New or changed behavior starts as an OpenSpec change. A typo, a small fix that restores documented behavior, or a documentation edit does not.
 2. **Plan** with `openspec-propose`. Agree on the proposal before writing code. If it depends on an [open decision](../adr/README.md#open-decisions), settle that first.
-3. **Build** on a branch with `openspec-apply-change`, together with its tests and documentation.
+3. **Build** on a branch with `openspec-apply-change`, together with its tests and documentation. For a large change with independent parts, use `openspec-swarm`.
 4. **Commit** with `git-commit`.
 5. **Merge** into `development` after the checks pass.
 6. **Archive** with `openspec-archive-change`, which updates the specifications.
@@ -34,6 +34,7 @@ idea ──► OpenSpec change ──► branch ──► development ──► 
 | How to build here | `docs/agents/` |
 | How a finished feature behaves | `openspec/specs/` |
 | Work being planned or built | `openspec/changes/` |
+| Traps and commands that agents would otherwise rediscover | `.serena/memories/` |
 
 Specifications describe features that exist. Do not write them for ideas; those belong in [First release](../first-release.md) or an OpenSpec change.
 

@@ -10,6 +10,7 @@ The project has decisions and documentation, but nothing runs. Before building s
 - Add `apps/api`: a NestJS API on Fastify that validates its configuration, connects to Postgres and reports its health.
 - Add `apps/web`: a Nuxt website with one translated page in Brazilian Portuguese and Spanish, and its first shadcn-vue component.
 - Add `db`: Sqitch in a fixed Docker image, a local Postgres, two database users and a first change that creates an empty application schema.
+- Let Railpack build the API, so Coolify can run it later.
 - Add GitHub Actions checks that work for volunteers' forks without secrets.
 - Add setup instructions for contributors.
 
@@ -19,7 +20,7 @@ The project has decisions and documentation, but nothing runs. Before building s
 - **Songs and collections:** they depend on product questions that are still open.
 - **The published API description and `packages/api-contracts`:** there is no public route to describe yet. They arrive with sign-in.
 - **Generated database types:** there are no tables yet. They arrive with the first table.
-- **Deployment, Supabase Auth and Storage:** nothing here needs them, and the gateway is not chosen.
+- **Deployment, Supabase Auth and Storage:** Supabase is not installed on the server yet. This change only proves that the API can be built and started the way Coolify will do it.
 
 ## Who Notices
 
@@ -53,7 +54,7 @@ None.
 ## Decisions
 
 - **Relies on:** [Nuxt](../../../docs/adr/0004-use-nuxt-for-the-web-app.md), [Sqitch](../../../docs/adr/0010-manage-the-database-with-sqitch.md), [Kysely](../../../docs/adr/0011-query-the-database-with-kysely.md), [pnpm](../../../docs/adr/0012-use-pnpm.md), [Fastify](../../../docs/adr/0013-run-nestjs-on-fastify.md), [Zod](../../../docs/adr/0014-validate-with-zod.md) and [shadcn-vue](../../../docs/adr/0015-use-shadcn-vue.md).
-- **Accepts if approved:** [Turborepo](../../../docs/adr/0016-run-tasks-with-turborepo.md), [the address decides the language](../../../docs/adr/0017-the-address-decides-the-language.md), [no page cache at launch](../../../docs/adr/0018-launch-without-a-page-cache.md), and the numbered choices in `design.md`.
+- **Accepts if approved:** [Turborepo](../../../docs/adr/0016-run-tasks-with-turborepo.md), [the address decides the language](../../../docs/adr/0017-the-address-decides-the-language.md), [no page cache at launch](../../../docs/adr/0018-launch-without-a-page-cache.md), [Railpack and Coolify for the API](../../../docs/adr/0019-build-the-api-with-railpack.md), and the numbered choices in `design.md`.
 - **Open decisions it needs:** none.
 
 ## Risk

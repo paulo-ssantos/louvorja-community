@@ -1,0 +1,4 @@
+%syntax-version=1.0.0
+%project=louvorja_community
+
+create_app_schema 2026-12-26T10:50:01Z Paulo Vitor Santos <paulovitor.ssantos@outlook.com> # Create the application schema and give the API access to it

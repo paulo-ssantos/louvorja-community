@@ -1,0 +1,19 @@
+{
+  "siteName": "Louvor JA Community",
+  "languageLink": "Español",
+  "home": {
+    "description": "Este será um espaço para equipes de mídia de igrejas adventistas compartilharem coletâneas personalizadas de músicas, que os aplicativos Louvor JA poderão ler.",
+    "independence": "É um projeto comunitário independente, e não o site oficial do Louvor JA.",
+    "status": "Site em construção."
+  },
+  "error": {
+    "notFound": {
+      "title": "Página não encontrada",
+      "message": "Não existe nenhuma página neste endereço."
+    },
+    "generic": {
+      "title": "Algo deu errado",
+      "message": "Não foi possível abrir esta página. Tente novamente em instantes."
+    }
+  }
+}

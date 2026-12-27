@@ -22,8 +22,17 @@ idea ──► OpenSpec change ──► branch ──► development ──► 
 2. **Plan** with `openspec-propose`. Agree on the proposal before writing code. If it depends on an [open decision](../adr/README.md#open-decisions), settle that first.
 3. **Build** on a branch with `openspec-apply-change`, together with its tests and documentation. For a large change with independent parts, use `openspec-swarm`.
 4. **Commit** with `git-commit`.
-5. **Merge** into `development` after the checks pass.
+5. **Merge** into `development` after `gate` passes. It runs [the same checks](#checks) in GitHub Actions.
 6. **Archive** with `openspec-archive-change`, which updates the specifications.
+
+## Checks
+
+| Command | Covers | Needs |
+| --- | --- | --- |
+| `pnpm check` | Lint, types, tests, builds, formatting and the database plan | Nothing else running |
+| `pnpm test:db` | Tests against a real Postgres | `pnpm db:start` first |
+
+`pnpm format` fixes formatting. There are no Git hooks, so run `pnpm check` before pushing.
 
 ## Where information goes
 

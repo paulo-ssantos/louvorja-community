@@ -1,6 +1,6 @@
 # 0016: Run repository tasks with Turborepo
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-26
 
 ## Context

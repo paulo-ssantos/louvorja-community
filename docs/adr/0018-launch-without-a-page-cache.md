@@ -1,6 +1,6 @@
 # 0018: Launch without a page cache
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-26
 
 ## Context

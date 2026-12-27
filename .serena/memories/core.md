@@ -4,10 +4,11 @@ Louvor JA Community: website and public API where Adventist church media teams s
 
 ## Status
 
-Planning. No `apps/` or `db/` until change `set-up-the-monorepo` is applied. Check the file tree before trusting any path below that starts with `apps/` or `db/`.
+See the top of `AGENTS.md`. Many documents describe a design, so check the file tree before relying on a path.
 
 ## Source map
 
+- `apps/web` (Nuxt), `apps/api` (NestJS), `db` (Sqitch). Each is a workspace package named `@lja-community/<name>`.
 - `docs/`: product, decisions, engineering guides. Owns every fact. Start at `docs/agents/README.md`, which routes by task.
 - `docs/adr/README.md`: the only list of accepted, proposed and open decisions.
 - `openspec/`: specs, changes, and our own workflow in `openspec/schemas/community`.
@@ -28,7 +29,7 @@ Planning. No `apps/` or `db/` until change `set-up-the-monorepo` is applied. Che
 - Writing code, docs, skills or decisions the way this project expects: `mem:conventions`
 - Before saying a task is done: `mem:task_completion`
 - Reading, checking or generating `.slja` files and covers: `mem:domain/song_files`
-- NestJS, uploads, tokens, OpenAPI: `mem:api/core`
+- NestJS, uploads, tokens, OpenAPI, Railpack: `mem:api/core`
 - Nuxt, components, caching, languages: `mem:web/core`
 - Sqitch, Kysely, database users, database tests: `mem:db/core`
 - Self-hosted Supabase, Coolify, image conversion, backups: `mem:infra/supabase`

@@ -4,7 +4,7 @@ The shared home for custom song collections used by Adventist church media teams
 
 Churches create their own songs and collections for Louvor JA apps, and share them mostly in WhatsApp groups, where they are hard to find again. Community gives them a permanent, searchable place, and one public API that every Louvor JA app can read.
 
-> **Status: planning.** There is nothing to install or run yet. The first release is being designed.
+> **Status: early development.** You can run the project on your computer, but it has no features yet. The first release is being designed.
 
 ## What it will do
 
@@ -24,9 +24,36 @@ Churches create their own songs and collections for Louvor JA apps, and share th
 
 ## Contributing
 
-The project is looking for volunteers. While there is no code, the most useful help is with the [open decisions](docs/adr/README.md#open-decisions), especially experience with church projection, Louvor JA apps, moderation or music copyright.
+The project is looking for volunteers. The most useful help now is with the [open decisions](docs/adr/README.md#open-decisions), especially experience with church projection, Louvor JA apps, moderation or music copyright.
 
-Using an AI coding agent? Follow [Agent tooling](docs/agents/tooling.md) to connect the project's shared skills. Agents should start with [AGENTS.md](AGENTS.md).
+### Run it on your computer
+
+You need Git and [pnpm](https://pnpm.io/installation) 12. pnpm downloads the right versions of itself and Node.js. The API and the database also need [Docker](https://docs.docker.com/get-started/get-docker/). Only Linux has been tested, so please report problems on Windows or macOS.
+
+```bash
+pnpm install
+pnpm check
+```
+
+| To work on | Run | Then open |
+| --- | --- | --- |
+| The website | `pnpm --filter @lja-community/web dev` | `http://localhost:3000` |
+| The API | `pnpm db:start`, then `pnpm --filter @lja-community/api dev` | `http://localhost:3001/health/ready` |
+| Both | `pnpm db:start`, then `pnpm dev` | Both addresses |
+
+Tests that need the database run with `pnpm test:db`. Next, read [how changes are made](docs/agents/workflow.md) and, for the database, [its commands](docs/agents/database.md#commands).
+
+### Keeping your email private
+
+Git commits and the database's change plan publish your name and email. To keep your address private, use [the one GitHub gives you](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) before your first commit:
+
+```bash
+git config user.email "<your GitHub noreply address>"
+```
+
+### Use an AI agent
+
+Follow [Agent tooling](docs/agents/tooling.md) to connect the project's shared skills. Agents should start with [AGENTS.md](AGENTS.md).
 
 ## License
 

@@ -2,7 +2,7 @@
 
 Start here. Every document in this project is listed below, with what it answers.
 
-**Project status:** planning. There is no application code yet, so everything about the system describes a design, not something running.
+Most documents describe a design, not something that already runs. The project's status is in the [root README](../README.md).
 
 ## Product
 

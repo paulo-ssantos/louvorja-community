@@ -28,6 +28,12 @@ The API SHALL answer a readiness check successfully only when it can query its d
 - **THEN** the API answers with status 503
 - **AND** it answers with status 200 again after the database returns, without a restart
 
+#### Scenario: The database stops answering
+- **GIVEN** the API is running and its database keeps the connection open but no longer answers
+- **WHEN** a tool requests the readiness check
+- **THEN** the API stops waiting after its time limit and answers with status 503
+- **AND** it answers with status 200 again after the database returns, without a restart
+
 ### Requirement: Health answers reveal no internal details
 Health answers MUST NOT contain addresses, credentials, versions or error messages from internal services.
 

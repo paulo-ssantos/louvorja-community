@@ -21,9 +21,12 @@ Choices that affect the whole project or are hard to reverse. Each has a short r
 | [0013: Run NestJS on Fastify](0013-run-nestjs-on-fastify.md) | Accepted |
 | [0014: Validate data with Zod](0014-validate-with-zod.md) | Accepted |
 | [0015: Build the interface with shadcn-vue](0015-use-shadcn-vue.md) | Accepted |
-| [0016: Run repository tasks with Turborepo](0016-run-tasks-with-turborepo.md) | Proposed |
-| [0017: The address decides the page language](0017-the-address-decides-the-language.md) | Proposed |
-| [0018: Launch without a page cache](0018-launch-without-a-page-cache.md) | Proposed |
+| [0016: Run repository tasks with Turborepo](0016-run-tasks-with-turborepo.md) | Accepted |
+| [0017: The address decides the page language](0017-the-address-decides-the-language.md) | Accepted |
+| [0018: Launch without a page cache](0018-launch-without-a-page-cache.md) | Accepted |
+| [0019: Build the API with Railpack, and run it with Coolify](0019-build-the-api-with-railpack.md) | Accepted |
+| [0020: Use Envoy as the public gateway](0020-use-envoy-as-the-public-gateway.md) | Accepted |
+| [0021: Keep files in S3-style storage on our server](0021-keep-files-in-s3-style-storage.md) | Accepted |
 
 ## Open decisions
 
@@ -40,9 +43,7 @@ This is the only list of open decisions. Records marked *Proposed* above also ne
 
 | Question | Why it matters |
 | --- | --- |
-| What is the public gateway? | Supabase replaced Kong with Envoy and will remove its Kong setup. The server's Coolify proxy already receives public traffic. *Recommendation, not tested yet:* let that proxy forward only the allowed addresses, after proving it blocks everything else |
 | Does the website run on Vercel? | Its free plan is for non-commercial use, and going over its limits can pause the site. *Recommendation:* yes. Ask Vercel first if the project will take donations, and keep the website able to run on our server |
-| Do we run Coolify's Supabase template, or our own smaller setup? | The template also exposes the database API, Storage and Studio, and stores files through a MinIO fork. *Recommendation:* our own, with only the services in [Architecture](../agents/architecture.md#supabase-services) |
 | Where do backups go, how often, and who else can restore them? | Losing the catalog would affect every distro. *Recommendation:* every night to storage outside the server, with a monthly restore test and a second trusted person |
 
 ### Needed before publishing works
@@ -72,7 +73,7 @@ This is the only list of open decisions. Records marked *Proposed* above also ne
 | Who reviews reports and handles takedowns? | *Working assumption:* the project owner, until volunteers join |
 | How does someone become a moderator, and lose that role? | Moderators can hide and remove other people's work |
 | What do the terms say, and has someone qualified in Brazilian copyright law reviewed the plan? | See [0003](0003-host-song-files-including-audio.md) |
-| How are releases deployed? | Every release and database change depends on it |
+| What starts a release, and how do its database changes run? | [Coolify builds and runs the API](0019-build-the-api-with-railpack.md), but Sqitch must change the database first |
 
 ### Can wait
 

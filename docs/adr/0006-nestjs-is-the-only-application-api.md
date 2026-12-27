@@ -10,7 +10,7 @@ Supabase can expose the database directly to browsers. In the first version of C
 ## Decision
 
 - NestJS handles all application reads and writes. It runs privately on the VPS, next to self-hosted Supabase.
-- One gateway is the only public entry to that server. Which one is [open](README.md#open-decisions).
+- One gateway is the only public entry to that server. It is [Envoy](0020-use-envoy-as-the-public-gateway.md).
 - Supabase handles sign-in and sessions. NestJS decides what each person may do.
 - Browsers and distros never reach the database, storage or Supabase data APIs directly.
 

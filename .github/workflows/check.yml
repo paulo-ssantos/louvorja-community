@@ -1,0 +1,57 @@
+name: Check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # The database plan is compared with the target branch.
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          require-lockfile: true
+      - run: pnpm check
+        env:
+          PLAN_BASE_REF: origin/${{ github.base_ref }}
+
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          require-lockfile: true
+      - name: Deploy and verify
+        run: pnpm db:start
+      - name: Revert, then deploy and verify again
+        run: |
+          pnpm db:sqitch revert -y
+          pnpm db:start
+      - run: pnpm test:db
+
+  # The only check required to merge. GitHub counts a skipped job as passed, so this one always runs.
+  gate:
+    if: always()
+    needs: [check, database]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - if: needs.check.result != 'success' || needs.database.result != 'success'
+        run: exit 1

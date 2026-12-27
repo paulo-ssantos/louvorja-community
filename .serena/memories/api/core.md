@@ -17,9 +17,11 @@ Guide: `docs/agents/api.md`. Decisions: 0006, 0013 (Fastify), 0014 (Zod). Found 
 
 ## Deployment with Railpack
 
-Decision 0019. Built and started locally with Railpack 0.46.2, never on the real server.
+Decision 0019. In production in Coolify since 2026-12-27.
 
-- Coolify sets `HOST=0.0.0.0` and `PORT`. Without `HOST`, the container starts but nothing can reach it.
+- Set `HOST=0.0.0.0` and `PORT=3000`. Without `HOST`, the container starts but nothing can reach it.
+- Coolify copies every new setting to its pull request previews, `DATABASE_URL` included. Delete the copies: this repository is public, and a preview runs a stranger's code.
+- The API needs the network alias `community-api`. A fixed container name also works, but Coolify then stops the old version before starting the new one.
 - Railpack's own guess builds the whole repository and finds no start command. `railpack.json` points both at the API.
 - Keep commands in `railpack.json`. Coolify has an open report (13052) that a start command changed in its dashboard is ignored.
 - Try it with `railpack prepare . --plan-out <file>`, then `docker buildx build` with `ghcr.io/railwayapp/railpack-frontend` as `BUILDKIT_SYNTAX`.

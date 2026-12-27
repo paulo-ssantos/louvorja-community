@@ -17,6 +17,8 @@ Which services we use: `docs/agents/architecture.md#supabase-services`. Our setu
 - Coolify gives every container all settings (`env_file`), so an empty or leftover setting replaces an image's own default. An empty `POSTGRES_HOST` broke the database's first start halfway. State such values in the compose file, and rehearse with Coolify's rendered compose and `.env`.
 - Start from an empty Docker Compose resource, not from Coolify's Supabase template: its settings and files stay behind after pasting ours.
 - Coolify's `.env` does not contain `COOLIFY_ENVIRONMENT_NAME`, so do not use it in a folder path: it becomes empty. Read in its source, not run.
+- After changing a domain through Coolify's API, the generated file keeps the old one until the service restarts. Changing it also changes the issuer in people's tokens.
+- A command in Coolify's scheduled tasks can have at most 255 characters. A longer one answers 500 "Server Error".
 - Coolify refuses a folder path whose setting has no default. Read in its source, not run.
 
 ## Envoy gateway

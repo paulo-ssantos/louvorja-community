@@ -284,10 +284,10 @@ app.useGlobalPipes(new StandardSchemaValidationPipe({ exceptionFactory }));
 | Setting | Meaning | On the server |
 | --- | --- | --- |
 | `DATABASE_URL` | Required. Must include a server name | Set it in Coolify |
-| `HOST` | The address to listen on. The default, `localhost`, accepts only this computer | Coolify sets it |
-| `PORT` | 3001 by default | Coolify sets it from the exposed port |
+| `HOST` | The address to listen on. The default, `localhost`, accepts only this computer | `0.0.0.0` |
+| `PORT` | 3001 by default | `3000`, where the gateway looks for it |
 
-What Coolify sets was read in its source code, not yet seen on the real server. There, choose the Railpack build pack and keep the base directory at `/`. The commands are in [`railpack.json`](../../railpack.json) ([decision 0019](../adr/0019-build-the-api-with-railpack.md)).
+On the server, the API has no address of its own: only the gateway reaches it. In Coolify, choose the Railpack build pack, keep the base directory at `/`, and use `/health/ready` as the health check, so a version that cannot reach the database never replaces a working one. The commands are in [`railpack.json`](../../railpack.json) ([decision 0019](../adr/0019-build-the-api-with-railpack.md)).
 
 Time limits for the database are in [`database.ts`](../../apps/api/src/database/database.ts) and, for Postgres itself, in [`roles.sql`](../../db/bootstrap/roles.sql). Keep the first longer than the second, so Postgres normally stops a slow query and the connection survives.
 

@@ -1,6 +1,6 @@
 # Architecture
 
-The only description of how the system fits together. Status: the gateway and Supabase run in production. The website and the API are not deployed yet. The main choice is recorded in [decision 0006](../adr/0006-nestjs-is-the-only-application-api.md).
+The only description of how the system fits together. Status: the gateway, Supabase and the API run in production, but the API has no features yet. The website is not deployed. The main choice is recorded in [decision 0006](../adr/0006-nestjs-is-the-only-application-api.md).
 
 ## Overview
 
@@ -24,7 +24,7 @@ The only description of how the system fits together. Status: the gateway and Su
 | Address | Leads to |
 | --- | --- |
 | `https://louvorja-community.com.br` | The website |
-| `https://supabase.louvorja-community.com.br` | The gateway. The API will be at `/api/v1/` |
+| `https://api.louvorja-community.com.br` | The gateway. The API is at `/api/v1/`, sign-in at `/auth/v1/` |
 
 There is only a production environment for now.
 

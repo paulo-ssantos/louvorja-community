@@ -1,6 +1,18 @@
 # Suggested commands
 
-Only commands that exist now. `set-up-the-monorepo` adds the `pnpm` and database ones, and must update this memory.
+Run from the repository root.
+
+## Checks
+
+- `pnpm check`: lint, types, tests, builds, formatting, database plan. No database needed.
+- `pnpm test:db`: tests against Postgres. Run `pnpm db:start` first.
+- `pnpm format`: fix formatting. Skips Markdown, `openspec/`, `.agents/` and `.serena/`.
+- `pnpm --filter @lja-community/<web|api|db> <lint|typecheck|test>`, and `build` for the first two: one package. The website's `test` needs its `build` first.
+
+## Running
+
+- `pnpm dev`: website on 3000, API on 3001. The API reads `db/local.env`.
+- `pnpm db:start`, `db:stop`, `db:reset`, `db:sqitch <arguments>`: `docs/agents/database.md#commands`. `reset` deletes local data.
 
 ## Agents
 

@@ -2,7 +2,7 @@
 
 How to build in this repository. Written for AI agents and useful for people.
 
-**There is no application code yet.** These documents describe the intended design. Do not claim that a folder, command, route or test exists without checking.
+**These documents also describe the intended design.** Do not claim that a folder, command, route or test exists without checking.
 
 ## Read what the task needs
 
@@ -16,6 +16,7 @@ How to build in this repository. Written for AI agents and useful for people.
 | Working on publishing, files, moderation or tests | [Patterns](patterns.md) |
 | Working in the NestJS API | [API guide](api.md) |
 | Changing or querying the database | [Database guide](database.md) |
+| Installing or changing Supabase or the gateway on the server | Ask the project owner. The setup files are private |
 | Planning, branching, committing or releasing | [Workflow](workflow.md) |
 | Setting up an agent, or editing a skill | [Agent tooling](tooling.md) |
 | Reading or checking `.slja` files | [Glossary: song files](../glossary.md#song-files) |

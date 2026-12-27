@@ -10,7 +10,9 @@
 
 ## Code
 
-Not available yet. After `set-up-the-monorepo`: `pnpm check` for everything that needs no database, and `pnpm test:db` for the rest. That change must confirm the exact commands here.
+1. `pnpm check`
+2. `pnpm db:start`, then `pnpm test:db`, if the API's database code or anything in `db/` changed
+3. After a database change, also `pnpm db:sqitch revert -y` and `pnpm db:start`, to prove the revert script
 
 ## Reporting
 

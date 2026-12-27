@@ -1,6 +1,6 @@
 # Architecture
 
-The only description of how the system fits together. Status: proposed, not deployed. The main choice is recorded in [decision 0006](../adr/0006-nestjs-is-the-only-application-api.md).
+The only description of how the system fits together. Status: the gateway and Supabase run in production. The website and the API are not deployed yet. The main choice is recorded in [decision 0006](../adr/0006-nestjs-is-the-only-application-api.md).
 
 ## Overview
 
@@ -10,22 +10,30 @@ The only description of how the system fits together. Status: proposed, not depl
     │                  │
     ▼                  ▼
 ┌─────────────────────────────── VPS ───────────────────────────────┐
-│  Gateway: the only public entry                                   │
+│  Envoy gateway: the only public entry                             │
 │    ├── /auth/v1/ ──► Supabase Auth                                │
-│    └── /api/v1/  ──► NestJS ──► Postgres (records)                │
-│                             └─► Supabase Storage (files)          │
+│    ├── /api/v1/  ──► NestJS ──► Postgres (records)                │
+│    │                        └─► Supabase Storage (files)          │
+│    └── /storage/v1/ ► Supabase Storage, for maintenance only      │
 └───────────────────────────────────────────────────────────────────┘
     ▲
     │ public reads, no account
  Distros: Piano first
 ```
 
+| Address | Leads to |
+| --- | --- |
+| `https://louvorja-community.com.br` | The website |
+| `https://supabase.louvorja-community.com.br` | The gateway. The API will be at `/api/v1/` |
+
+There is only a production environment for now.
+
 ## Request paths
 
 | Caller | Path | Notes |
 | --- | --- | --- |
 | Browser | Vercel | Pages and assets |
-| Browser | Gateway → Supabase Auth | Sign-in, refresh and sign-out only. Never expose administrative routes |
+| Browser | Gateway → Supabase Auth | Sign-in, refresh and sign-out only, with Supabase's public key |
 | Browser, website server, distro | Gateway → NestJS | All application data. Public reads need no token or key |
 | NestJS | Postgres and Storage | Private network only |
 
@@ -33,8 +41,8 @@ The website uses the same public API as the distros. It has no private shortcut.
 
 ## Trust boundaries
 
-- **The gateway is the only public entry to the server.** Which product to use is an [open decision](../adr/README.md#open-decisions). NestJS, Postgres, Storage, gateway administration and Supabase's internal services are not reachable from the internet.
-- **The gateway uses a list of allowed routes.** Supabase's data API, GraphQL, raw Storage, Realtime, Edge Functions and Studio stay private.
+- **The gateway is the only public entry to the server.** It is [Envoy](../adr/0020-use-envoy-as-the-public-gateway.md), behind Coolify's proxy, which handles certificates. NestJS, Postgres and Supabase's services are reachable only through it. Studio is not reachable from the internet.
+- **Supabase's service key opens every account and file, from anywhere.** The gateway publishes Auth's administration and Storage to whoever has it. The website and the distros use only the public key and the API.
 - **Supabase says who someone is. NestJS decides what they may do.** NestJS checks the token's signature, issuer, audience, expiry and subject. It ignores roles or identities claimed by the client.
 - **The API only receives access tokens.** It never receives refresh tokens or service credentials from a browser.
 - **Secrets stay on the server.** Database credentials, service keys and signing keys never reach Vercel or a browser bundle.
@@ -59,22 +67,25 @@ Whether file contents then pass through NestJS or go directly to storage is an [
 | Service | Use |
 | --- | --- |
 | Postgres, Auth | Needed |
-| Storage, keeping files on the server's disk | Needed |
+| Storage, keeping files in MinIO | Needed. Why MinIO: [decision 0021](../adr/0021-keep-files-in-s3-style-storage.md) |
+| nginx | Needed, to give Auth our own email texts |
 | imgproxy | Needed, to convert covers |
-| Studio | Later, reachable only by the maintainer |
+| Envoy | Needed. The public gateway for Auth, NestJS and future services |
+| Studio, with its helper postgres-meta | Needed, to manage the database, extensions, users and files. Only the maintainer reaches it |
 | Edge Functions, Realtime, connection pooler, analytics, data API | Not needed. NestJS covers these roles |
-| MinIO | Not needed. It is no longer maintained, and on one server it adds a service without adding a second copy |
 
-The four needed services worked by themselves in a local test, using about 190 MB of memory while idle. Pin every image version, and prove startup, restart, upgrade, sign-in and storage on the real server.
+The project owner keeps the server's setup files outside the repository. Its nine containers use about 720 MB of memory just after starting, and Studio and its helper take 390 MB of that. Startup, sign-in and storage were checked in production. Restart was checked only locally, and upgrades and our API behind the real gateway not yet.
 
-Two settings matter before real users arrive:
+It changes four defaults that must stay changed:
 
-- **Sign tokens with a key pair**, not the default shared secret. The API then needs only the public key.
-- **Turn off extension management for ordinary database users.** By default, Supabase's Postgres image let any login create or remove extensions in a local test. Setting `supautils.privileged_extensions` to empty stopped it.
+- **Tokens are signed with a key pair**, not the shared secret. The API needs only the public key, and must accept only `ES256`. The shared secret still signs Supabase's internal service key.
+- **The API's database user cannot manage extensions.** By default, Supabase's Postgres image let any login create or remove them in a local test. An empty `supautils.privileged_extensions` stopped it. Studio still can, because it connects as the database's superuser.
+- **The API's database user cannot call other addresses.** Studio's webhooks need the `pg_net` extension, which otherwise lets any login reach the server's private services from SQL.
+- **The first start does not log passwords.** Supabase's Postgres image otherwise writes its administrator password to the log. `log_statement=none` stopped it.
 
 ## Prove before launch
 
-- From outside the server, private services and routes are unreachable.
+- From outside the server, nothing private opens without a key, and Studio cannot be found.
 - Sign-in, refresh, sign-out and redirects work from the real website address.
 - A shared collection page renders without JavaScript or an account.
 - The database and files can be restored together, and records still match files.

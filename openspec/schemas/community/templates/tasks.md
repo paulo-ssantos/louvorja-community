@@ -11,6 +11,6 @@
 
 ## 3. Final checks
 
-- [ ] 3.1 Run the repository's check commands from a clean state. Check: all pass, with the output summarized here.
+- [ ] 3.1 From a clean state, run `pnpm check`, then `pnpm db:reset` and `pnpm test:db`. Check: all pass, with the output summarized here.
 - [ ] 3.2 Compare the result with every scenario in specs/. Check: each scenario has a test or a recorded observation.
 - [ ] 3.3 Confirm that documents and Serena memories match what was built. Check: no document describes something that no longer exists.

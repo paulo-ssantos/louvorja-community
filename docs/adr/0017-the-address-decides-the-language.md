@@ -1,6 +1,6 @@
 # 0017: The address decides the page language
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-26
 
 ## Context

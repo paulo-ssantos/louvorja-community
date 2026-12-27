@@ -1,8 +1,6 @@
 # Tech stack
 
-Choices and their status: `docs/tech-stack.md`. Exact versions: root `package.json` and `pnpm-workspace.yaml` once they exist; until then `openspec/changes/set-up-the-monorepo/tested-setup.md`.
-
-Versions and settings here are *proposed* in `openspec/changes/set-up-the-monorepo`. The failures described were seen in tests.
+Choices and their status: `docs/tech-stack.md`. Exact versions: root `package.json`, the catalog in `pnpm-workspace.yaml`, and each package.
 
 ## Pins with a reason
 
@@ -21,7 +19,8 @@ Versions and settings here are *proposed* in `openspec/changes/set-up-the-monore
 ## Turborepo
 
 - Hides undeclared environment variables from tasks. Declare them in the task's `env`.
-- Two tasks that write the same folder can race. `nuxt typecheck` and `nuxt build` both write `.nuxt`; parallel runs passed, which does not prove it is safe.
+- `nuxt typecheck` and `nuxt build` both write `.nuxt`, so the website's `typecheck` waits for its `build`.
+- A `package#task` entry in `turbo.json` replaces the general one. Repeat what it still needs.
 
 ## Rejected after testing
 

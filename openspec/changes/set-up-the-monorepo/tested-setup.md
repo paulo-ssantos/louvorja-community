@@ -1,6 +1,6 @@
 # Tested setup
 
-Configuration that worked in throwaway projects on Linux, on 2026-12-26. It is a starting point for the tasks, not finished code.
+Configuration that worked in throwaway projects on Linux, on 2026-12-26. It is a starting point for the tasks, not finished code. The repository's own files replaced it, and differ in places.
 
 **Tried together:** the workspace, API and website files below. A clean install, lint, type checks, tests, build and format check passed, and both languages rendered without JavaScript. The API used Zod for request validation.
 

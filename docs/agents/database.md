@@ -1,21 +1,45 @@
 # Database guide
 
-How to change and query the database. [Sqitch for changes](../adr/0010-manage-the-database-with-sqitch.md) and [Kysely for queries](../adr/0011-query-the-database-with-kysely.md) are accepted, and so is [testing](#testing) against a real database. The other rules on this page are proposed. `db/` does not exist yet.
+How to change and query the database. It uses [Sqitch for changes](../adr/0010-manage-the-database-with-sqitch.md) and [Kysely for queries](../adr/0011-query-the-database-with-kysely.md).
+
+The local database, its users and an empty `app` schema exist. There are no tables yet, so [Querying from the API](#querying-from-the-api) and the rules about releases are still proposed.
 
 ## Layout
 
 ```text
 db/
+  compose.yml     Postgres and Sqitch, both pinned
+  local.env       Local passwords and address. They protect nothing real
+  bootstrap/      Creates the database users, once per server
   sqitch.conf
   sqitch.plan     The ordered list of changes
   deploy/         Makes the change
   revert/         Undoes it, for local work and tests
   verify/         Fails if the change is not really there
   templates/      Starting point for new changes
+  scripts/        The commands below, and the check of the plan
   tests/          Rules checked against a real database
 ```
 
-Run Sqitch through a script that uses a fixed Docker image, so nobody has to install it and everyone uses the same version.
+## Commands
+
+Only Docker is needed. Sqitch runs from a fixed image. The first start downloads about 1.7 GB.
+
+| Command | Does |
+| --- | --- |
+| `pnpm db:start` | Starts Postgres, creates the users, deploys and verifies every change. Safe to repeat |
+| `pnpm db:stop` | Stops it and keeps the data |
+| `pnpm db:reset` | Deletes the local data and builds it again |
+| `pnpm db:sqitch <arguments>` | Runs Sqitch, such as `status` or `revert -y` |
+| `pnpm test:db` | Runs every test that needs the database |
+
+To add a change, run this, fill in the three new files, and run `pnpm db:start`:
+
+```bash
+pnpm db:sqitch add add_song_versions --requires create_app_schema -n "Let one song have several versions"
+```
+
+Your Git name and email go into `sqitch.plan` and become public. See [Keeping your email private](../../README.md#keeping-your-email-private).
 
 ## Writing a change
 
@@ -40,8 +64,12 @@ When two branches add changes, keep the lines already in `development` first and
 
 | Database user | Used by | May |
 | --- | --- | --- |
-| Migration user | Sqitch only | Create and change application tables |
-| API user | NestJS | Read and write only the tables it needs |
+| `app_migrator` | Sqitch only | Create and change everything in the `app` schema |
+| `app_api` | NestJS | Use the schema. Each change grants it only the tables and actions it needs |
+
+- A new function cannot be run by `app_api` until a change grants it.
+- `app_api` cannot add or remove Postgres extensions, because of [a setting the real server also needs](architecture.md#supabase-services). `app_migrator` can add only those that Postgres marks as trusted, such as `citext` and `pg_trgm`.
+- Studio connects as the superuser and can change anything. Do not create or change anything in `app` with it: Sqitch would not know, and other databases would not get it. If `app` needs a trusted extension, add it in a Sqitch change.
 
 ## Querying from the API
 
@@ -53,6 +81,6 @@ When two branches add changes, keep the lines already in `development` first and
 
 ## Testing
 
-Tests use the same Postgres image as production. Build it with Sqitch, run the tests, revert, build again and run them again. That proves the revert scripts work too.
+Tests must use the same Postgres version as production: 17.12. When the server's version changes, change [`db/compose.yml`](../../db/compose.yml) too. GitHub Actions deploys, verifies, reverts and deploys again before running them, which proves the revert scripts work too.
 
-CI fails if a change is missing its revert or verify script, if the plan was rewritten, or if the generated types are out of date.
+`pnpm check` fails if a change is missing a script, or if a line of the plan that is already in `development` was edited, moved or removed. Once there are generated types, it must also fail when they are out of date.

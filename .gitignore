@@ -1,5 +1,6 @@
-# Local reference material: third-party checkouts and song files. Never commit.
+# Local material: third-party checkouts, song files and Infra. Never commit.
 /reference/
+/infra/
 
 # Dependencies
 node_modules/

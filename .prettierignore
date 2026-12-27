@@ -1,0 +1,6 @@
+# Prose, and generated or copied files whose layout must not change
+*.md
+pnpm-lock.yaml
+openspec/
+.agents/
+.serena/

@@ -1,0 +1,40 @@
+name: lja-community
+services:
+  db:
+    image: supabase/postgres:17.12.0.013
+    ports: ['127.0.0.1:15432:5432']
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - db-config:/etc/postgresql-custom
+    # Empty supautils list: the image otherwise lets any login create or drop extensions.
+    command:
+      [
+        postgres,
+        -c,
+        config_file=/etc/postgresql/postgresql.conf,
+        -c,
+        supautils.privileged_extensions=,
+      ]
+    healthcheck:
+      test: [CMD, pg_isready, -U, postgres, -h, localhost]
+      interval: 2s
+      retries: 60
+  sqitch:
+    image: sqitch/sqitch@sha256:e0934eab9f7dd00c7467361e09970a553c10d971155e10ef2c3410242eb95dbc
+    profiles: [tools]
+    depends_on:
+      db:
+        condition: service_healthy
+    working_dir: /repo
+    volumes: ['.:/repo']
+    environment:
+      HOME: /tmp
+      SQITCH_TARGET: db:pg://app_migrator@db/postgres
+      SQITCH_PASSWORD: ${APP_MIGRATOR_PASSWORD:?}
+      SQITCH_FULLNAME: ${SQITCH_FULLNAME:-Local}
+      SQITCH_EMAIL: ${SQITCH_EMAIL:-local@example.invalid}
+volumes:
+  db-data: {}
+  db-config: {}

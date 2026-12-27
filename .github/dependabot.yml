@@ -1,0 +1,27 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: development
+    schedule:
+      interval: weekly
+    # pnpm refuses versions published less than three days ago.
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: build
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # NestJS, Vue and ESLint tools fail on TypeScript 7.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: development
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci

@@ -1,5 +1,33 @@
-# Louvor JA Community documentation
+# Documentation
 
-Start with [Product](product.md), then read the [MVP scope and feature rules](mvp.md). [Architecture](architecture.md) records the technical direction and the choices still open for review with Ultron.
+Start here. Every document in this project is listed below, with what it answers.
 
-The files in `../reference/` are evidence, not requirements. The product vision describes where we want to go; the MVP document describes the proposed first release. Proposed scope and open decisions are not commitments to implement.
+Most documents describe a design, not something that already runs. The project's status is in the [root README](../README.md).
+
+## Product
+
+| Document | Answers |
+| --- | --- |
+| [Product](product.md) | Why this exists, who it is for, and where its limits are |
+| [Modules](modules.md) | What the parts are and in which order they come |
+| [First release](first-release.md) | What must work at launch, and what waits |
+| [Glossary](glossary.md) | What coletânea, `.slja`, cantado and other terms mean |
+
+## Technology and decisions
+
+| Document | Answers |
+| --- | --- |
+| [Tech stack](tech-stack.md) | Which technologies we use and how settled each one is |
+| [Decisions](adr/README.md) | What was decided, why, and what is still open |
+
+## Engineering
+
+| Document | Answers |
+| --- | --- |
+| [Engineering guide](agents/README.md) | How to build here. Written for AI agents, useful for people too |
+
+## How these documents work
+
+- **Each fact has one home.** Other documents link to it instead of repeating it. If two documents disagree, fix the one that is not the home.
+- **Status words mean the same everywhere.** *Accepted* is decided. *Proposed* is a recommendation nobody has confirmed. *Open* has no answer yet.
+- **Change the document in the same change as the thing it describes.**

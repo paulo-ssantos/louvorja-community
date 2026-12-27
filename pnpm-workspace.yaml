@@ -1,0 +1,26 @@
+packages:
+  - apps/*
+  - packages/*
+  - db
+
+catalogMode: strict
+catalog:
+  '@lucide/vue': ^1.0.0
+  '@types/node': 26.6.12
+  '@types/pg': 8.23.1
+  cn: ^0.5.2
+  pg: 8.23.1
+  reka-ui: ^2.11.0
+  typescript: 6.0.3
+  vitest: 5.1.2
+
+minimumReleaseAge: 4320
+trustPolicy: no-downgrade
+strictPeerDependencies: true
+overrides:
+  '@angular-devkit/core>chokidar:peer': ^5.0.0 || ^6.0.0
+
+permissions:
+  esbuild: { build: false }
+skills:
+  dirs: []

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "provider": "node",
+  "steps": {
+    "build": { "commands": ["pnpm --filter @lja-community/api build"] }
+  },
+  "deploy": { "startCommand": "node apps/api/dist/main.js" }
+}

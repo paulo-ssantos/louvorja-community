@@ -1,0 +1,23 @@
+# Our own workflow, in openspec/schemas/community. Rules for each artifact live there, not here.
+schema: community
+
+# Added to every OpenSpec artifact. Keep it short: facts live in docs/, and this only points to them.
+context: |
+  Louvor JA Community is a website and public API where Adventist church media teams share
+  custom song collections, and where Louvor JA apps ("distros") read them.
+
+  Read before planning:
+  - docs/first-release.md for scope
+  - docs/adr/README.md for accepted, proposed and open decisions
+  - docs/agents/README.md for the engineering document each task needs
+
+  Constraints:
+  - Never settle an open decision or invent a limit, threshold or policy. List it as a question.
+  - Installed distros update slowly, so a published API version must not break.
+  - Songs already imported by a distro must keep working when Community is offline.
+  - Write every artifact in English. Interface text is translated into pt-BR and es.
+
+operations:
+  archive:
+    guidance:
+      - Update the document or decision that owns each changed fact before archiving.

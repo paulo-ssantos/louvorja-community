@@ -1,23 +1,45 @@
-# Product vision
+# Product
 
-Louvor JA Community is a shared place for church worship and media teams to find reusable collections, practical answers, and projects. It complements the Louvor JA distros and the groups where people already talk. It does not replace either. Its job is to give useful things a permanent, searchable home.
+Louvor JA Community is the shared home for custom song collections used by Adventist church media teams. People publish collections on the website, and Louvor JA apps read them through one public API.
+
+It is an independent community project, not the official Louvor JA site.
+
+## The problem
+
+Louvor JA apps project lyrics, slides and music during services. Churches create their own songs and collections for them, and share the files mostly in WhatsApp groups. That causes three problems:
+
+- **Good material gets lost.** Files are buried in chats, cannot be searched, and disappear.
+- **Creators get no credit.** A forwarded file does not say who made it or where a newer version is.
+- **Each app stands alone.** Several Louvor JA apps now exist, called distros. Without a shared catalog, each one has to build its own.
+
+## What Community does
+
+1. **Collections.** Share and find custom collections, with clear contents and credit.
+2. **Integration.** Give every distro the same catalog through an API, so a collection published once can reach all of them.
+3. **Community.** A place for questions and answers, and for discovering projects that need contributors.
+
+[Modules](modules.md) describes each part and its order.
 
 ## Who it serves
 
-- Worship and media operators who need to know whether a collection will work in their setup before using it at a service.
-- Collection creators who want a durable link to share and a clear way to credit the people behind the material.
-- Volunteers looking for practical answers about sound, projection, and church media.
-- Distro maintainers and developers who want to connect their apps to the catalog or discover projects to contribute to.
-
-## Product areas
-
-| Area | What it does |
+| Person | What they need |
 | --- | --- |
-| Collections | Discover, browse, share, and download custom collections with clear contents and compatibility. Longer term, let contributors submit their own. |
-| Distro integration | Give distros a shared read API for discovery without making local projection depend on Community availability. Integrate with existing catalogs where maintainers agree, rather than duplicating them by default. |
-| Community Q&A | Make questions and useful answers public, searchable, and easy to link from existing group chats. Start with Q&A rather than a social feed. |
-| Project directory | Help volunteers discover distros and related church-media projects, find the maintainers, and see how to contribute. Start with curated entries rather than automated GitHub activity. |
+| **Operator**: runs projection and sound, often alone and as a volunteer | Find a collection quickly and use it in their app |
+| **Creator**: makes collections for their church | Publish once, get credit, and share a link that keeps working |
+| **Distro maintainer**: builds a Louvor JA app | A stable API, so they don't have to build and run a catalog |
+| **Developer**: wants to help church projects | See which projects exist and how to contribute |
 
-## What it is not
+Operators and creators are Adventist church teams, mainly in Brazil. The interface is in Brazilian Portuguese first, and also in Spanish.
 
-Not another projector, a replacement for WhatsApp, or the authoritative catalog for every distro. It should not assume that all SLJA files are interchangeable, or that a shareable file is automatically authorized for redistribution.
+## What success looks like
+
+One year after launch, **the distros share one catalog**. That outcome matters more than the number of registered users. Piano is the first integration, and others follow once it works.
+
+When two goals compete, choose the one that makes the shared catalog more useful and more reliable for distros.
+
+## Boundaries
+
+- **Not a projection app.** Community never becomes necessary during a service. Whatever a distro imports must keep working offline.
+- **Not a replacement for WhatsApp.** Groups keep the conversation. Community gives it something permanent to link to.
+- **Custom collections only, for now.** Official hymnals, albums and Bible data stay with the apps that already provide them.
+- **For Adventist church use.** Content that does not fit that purpose can be reported and removed.

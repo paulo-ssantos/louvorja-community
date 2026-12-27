@@ -1,5 +1,6 @@
-# Local reference material: third-party checkouts and song files. Never commit.
+# Local material: third-party checkouts, song files and Infra. Never commit.
 /reference/
+/infra/
 
 # Dependencies
 node_modules/
@@ -22,8 +23,20 @@ coverage/
 # Logs
 *.log
 
-# Local tool settings
-.claude/settings.local.json
+# Each person's own agent setup. Shared skills live in .agents/ (see docs/agents/tooling.md).
+/.claude/
+/.hermes/
+/.opencode/
+/.gemini/
+/.agent/
+# Antigravity and others also keep personal settings in .agents/. Only these two are shared.
+/.agents/*
+!/.agents/skills/
+!/.agents/setup.mjs
+CLAUDE.local.md
+
+# Release drafts written by the promote skill
+/.promote/
 
 # Editor and OS files
 .DS_Store
